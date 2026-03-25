@@ -4,7 +4,7 @@ import { parse as parseJsonc } from 'jsonc-parser';
 import { registerSingleton } from '../../common/instantiation/extension.js';
 import { type IConfig, IConfigService } from './configService.interface.js';
 
-class ConfigService implements IConfigService {
+export class ConfigService implements IConfigService {
     readonly _serviceBrand: undefined;
     readonly config: IConfig;
 

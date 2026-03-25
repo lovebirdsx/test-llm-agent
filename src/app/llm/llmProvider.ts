@@ -4,7 +4,7 @@ import { ProxyAgent } from 'undici';
 
 import { registerSingleton } from '../../common/instantiation/extension.js';
 import { type AIProviderDefinition, IConfigService } from '../config/configService.interface.js';
-import { type ILlm,ILlmProvider, type ILlmSession, type StreamingAnswerCallbacks } from './llmProvider.interface.js';
+import { type ILlm, ILlmProvider, type ILlmSession, type StreamDebugRenderer } from './llmProvider.interface.js';
 
 interface ErrorLike {
     status?: number | string;
@@ -107,19 +107,19 @@ function extractDeltaText(field: unknown): string {
 class OpenAiLlmSession implements ILlmSession {
     private readonly _messages: { role: string; content: string }[] = [];
 
-    constructor(private readonly _client: OpenAI, private readonly _definition: AIProviderDefinition, private readonly _systemPrompt?: string) {
+    constructor(private readonly _client: OpenAI, private readonly _definition: AIProviderDefinition, _systemPrompt?: string) {
         if (_systemPrompt) {
             this._messages.push({ role: 'system', content: _systemPrompt });
         }
     }
 
-    async generateAnswer(prompt: string, callbacks?: StreamingAnswerCallbacks): Promise<string> {
+    async generateAnswer(prompt: string, render?: StreamDebugRenderer): Promise<string> {
         const stream = await withRetry(
             () =>
                 this._client.chat.completions.create({
                     model: this._definition.model,
                     messages: [...this._messages, { role: 'user', content: prompt }],
-                    stream: callbacks ? true : false,
+                    stream: render ? true : false,
                     thinking: {
                         type: this._definition.enableReasoning ? 'enabled' : 'disabled',
                     },
@@ -138,13 +138,13 @@ class OpenAiLlmSession implements ILlmSession {
 
             const reasoningText = extractDeltaText(delta.reasoning_content);
             if (reasoningText) {
-                callbacks?.onReasoningChunk?.(reasoningText);
+                render?.onReasoningChunk(reasoningText);
             }
 
             const contentText = extractDeltaText(delta.content);
             if (contentText) {
                 answer += contentText;
-                callbacks?.onContentChunk?.(contentText);
+                render?.onContentChunk(contentText);
             }
         }
 
@@ -154,6 +154,8 @@ class OpenAiLlmSession implements ILlmSession {
 
         this._messages.push({ role: 'user', content: prompt });
         this._messages.push({ role: 'assistant', content: answer });
+
+        render?.finish();
         return answer;
     }
 }
@@ -182,8 +184,8 @@ class OpenAiLlm implements ILlm {
         this._client = new OpenAI(options);
     }
 
-    createSession(): ILlmSession {
-        return new OpenAiLlmSession(this._client, this._definition);
+    createSession(systemPrompt?: string): ILlmSession {
+        return new OpenAiLlmSession(this._client, this._definition, systemPrompt);
     }
 }
 

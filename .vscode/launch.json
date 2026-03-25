@@ -13,6 +13,7 @@
             ],
             "program": "${workspaceFolder}/src/main/test.ts",
             "args": [
+                "--debug",
             ],
             "skipFiles": [
                 "<node_internals>/**"

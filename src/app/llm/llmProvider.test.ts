@@ -158,6 +158,7 @@ describe('OpenAiLlmSession', () => {
         const answer = await expectLlm(provider, 'primary').createSession().generateAnswer('介绍一下你自己', {
             onReasoningChunk: (chunk) => reasoningChunks.push(chunk),
             onContentChunk: (chunk) => contentChunks.push(chunk),
+            finish: () => {},
         });
 
         expect(answer).toBe('你好，世界');
