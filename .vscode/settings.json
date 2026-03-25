@@ -1,0 +1,11 @@
+{
+    "js/ts.tsdk.path": "node_modules\\typescript\\lib",
+    "json.schemas": [
+        {
+            "fileMatch": ["*.jsonc"],
+            "schema": {
+                "allowTrailingCommas": true
+            }
+        }
+    ]
+}

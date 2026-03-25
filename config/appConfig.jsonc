@@ -1,0 +1,31 @@
+{
+    // aiProviders: 可在命令行通过 provider key 选择
+    "aiProviders": {
+        "glm": {
+            "baseURL": "https://open.bigmodel.cn/api/paas/v4",
+            // 从环境变量读取
+            "apiKeyEnv": "GLM_API_KEY",
+            "embeddingModels": ["embedding-3", "embedding-2"],
+            "llmModels": ["glm-5", "glm-4.5", "glm-4.5-air", "glm-4.6", "glm-4.7"],
+            // 思维链如果打开，可能会增加响应时间和成本，建议根据实际需求开启
+            "enableReasoning": false,
+        },
+        "deepseek": {
+            "baseURL": "https://api.deepseek.com",
+            // 从环境变量读取
+            "apiKeyEnv": "DEEPSEEK_API_KEY",
+            "embeddingModels": [],
+            "llmModels": ["deepseek-reasoner", "deepseek-chat"],
+            // 思维链如果打开，可能会增加响应时间和成本，建议根据实际需求开启
+            "enableReasoning": true,
+        },
+        "google": {
+            "baseURL": "https://generativelanguage.googleapis.com/v1beta/openai/",
+            "apiKeyEnv": "GEMINI_API_KEY",
+            "embeddingModels": ["gemini-embedding-001", "gemini-embedding-2-preview"],
+            "llmModels": ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.5-flash-lite"],
+            "proxy": "http://127.0.0.1:7897",
+            "enableReasoning": true,
+        },
+    }
+}

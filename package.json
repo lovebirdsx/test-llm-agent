@@ -1,0 +1,35 @@
+{
+    "name": "test-llm-agent",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "start": "tsx src/main/test.ts -i",
+        "typecheck": "tsc --noEmit",
+        "typecheck:watch": "tsc --noEmit --watch",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "check": "npm run typecheck && npm run lint && npm run test"
+    },
+    "dependencies": {
+        "dotenv": "^17.3.1",
+        "openai": "^6.31.0",
+        "undici": "^7.24.0"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.23.0",
+        "@types/better-sqlite3": "^7.6.13",
+        "@types/node": "^22.15.29",
+        "eslint": "^9.23.0",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-simple-import-sort": "^12.1.1",
+        "globals": "^15.15.0",
+        "prettier": "^3.6.2",
+        "tsx": "^4.19.3",
+        "typescript": "^5.8.3",
+        "typescript-eslint": "8.45.0",
+        "vitest": "^3.2.4"
+    }
+}
